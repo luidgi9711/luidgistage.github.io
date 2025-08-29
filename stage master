@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luidgi Atouary - Portfolio de Stage Ingénieur ENR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #e2e8f0; }
+        .glass-effect { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(to right, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-title::before { content: ''; display: block; width: 50px; height: 4px; background-color: #38bdf8; margin-bottom: 1rem; }
+        .project-card:hover .project-icon-container { background-color: #38bdf8; color: #0f172a; transform: scale(1.1); }
+        .quiz-option { transition: all 0.2s ease-in-out; }
+        .quiz-option:hover { background-color: #334155; transform: translateY(-2px); }
+        .quiz-option.selected { background-color: #38bdf8; color: #0f172a; }
+        .quiz-option.correct { background-color: #22c55e; color: #fff; }
+        .quiz-option.incorrect { background-color: #ef4444; color: #fff; }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
+        input[type=range]::-webkit-slider-runnable-track { height: 4px; background: #334155; border-radius: 2px; }
+        input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; margin-top: -6px; height: 16px; width: 16px; background: #38bdf8; border-radius: 50%; border: 2px solid #0f172a; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-effect">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold tracking-tight">Luidgi ATOUARY <span class="text-sky-400">|</span> Ingénieur ENR</h1>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#hero" class="hover:text-sky-400 transition-colors">Accueil</a>
+                <a href="#projects" class="hover:text-sky-400 transition-colors">Mes Projets</a>
+                <a href="#calculator" class="hover:text-sky-400 transition-colors">Calculateur Projet</a>
+                <a href="#learnings" class="hover:text-sky-400 transition-colors">Mon Apprentissage</a>
+                <a href="#quiz" class="hover:text-sky-400 transition-colors">Jury Challenge</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <a href="#hero" class="block py-2 px-6 text-sm hover:bg-slate-700">Accueil</a>
+            <a href="#projects" class="block py-2 px-6 text-sm hover:bg-slate-700">Mes Projets</a>
+            <a href="#calculator" class="block py-2 px-6 text-sm hover:bg-slate-700">Calculateur Projet</a>
+            <a href="#learnings" class="block py-2 px-6 text-sm hover:bg-slate-700">Mon Apprentissage</a>
+            <a href="#quiz" class="block py-2 px-6 text-sm hover:bg-slate-700">Jury Challenge</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="min-h-screen flex items-center bg-slate-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-6xl font-extrabold leading-tight">Amorçage d'une Filière d'Énergies Renouvelables</h2>
+                <p class="mt-4 text-lg md:text-xl text-slate-300 max-w-3xl mx-auto">De la conception technico-économique à la stratégie de croissance pour le <span class="font-bold text-sky-400">Groupe Larney & Fils</span> en Guadeloupe.</p>
+                <div class="mt-8 flex flex-col md:flex-row justify-center items-center gap-4">
+                    <a href="#projects" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 w-full md:w-auto">Découvrir mes missions</a>
+                    <a href="Rapport de stage Atouary Luidgi M2 ENMA (Larney et Fils).pdf" download class="bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-8 rounded-full transition-transform transform hover:scale-105 w-full md:w-auto">
+                        <i class="fas fa-download mr-2"></i>Télécharger le Rapport
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 section-title">Mes 4 Missions Clés :<br><span class="text-slate-400 text-lg font-normal">Une démarche d'ingénieur complète, de la conception à la stratégie.</span></h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Project 1: Siège Social -->
+                    <div class="project-card glass-effect rounded-xl p-6 flex flex-col items-center text-center">
+                        <div class="project-icon-container rounded-full p-5 bg-slate-700 text-sky-400 text-3xl transition-all duration-300 mb-4">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Centrale PV Siège</h3>
+                        <p class="text-sm text-slate-400 flex-grow">Le projet fondateur : créer la vitrine technique de l'entreprise en partant d'une feuille blanche.</p>
+                        <div class="mt-4 text-xs font-medium bg-slate-700 py-1 px-3 rounded-full">TRI : 11.4%</div>
+                    </div>
+
+                    <!-- Project 2: Serre Agri-PV -->
+                    <div class="project-card glass-effect rounded-xl p-6 flex flex-col items-center text-center">
+                        <div class="project-icon-container rounded-full p-5 bg-slate-700 text-sky-400 text-3xl transition-all duration-300 mb-4">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Serre Agri-PV</h3>
+                        <p class="text-sm text-slate-400 flex-grow">Le projet d'innovation : débloquer un dossier client par la proactivité technique et la modélisation BIM.</p>
+                        <div class="mt-4 text-xs font-medium bg-slate-700 py-1 px-3 rounded-full">Initiative & CCTP</div>
+                    </div>
+
+                    <!-- Project 3: Hydroélectricité -->
+                    <div class="project-card glass-effect rounded-xl p-6 flex flex-col items-center text-center">
+                        <div class="project-icon-container rounded-full p-5 bg-slate-700 text-sky-400 text-3xl transition-all duration-300 mb-4">
+                            <i class="fas fa-water"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Potentiel Hydro</h3>
+                        <p class="text-sm text-slate-400 flex-grow">L'analyse critique : évaluer un relais de croissance en identifiant les risques cachés (Ratio L/H = 40).</p>
+                        <div class="mt-4 text-xs font-medium bg-slate-700 py-1 px-3 rounded-full">Analyse de Risque</div>
+                    </div>
+
+                    <!-- Project 4: Prospection Foncière -->
+                    <div class="project-card glass-effect rounded-xl p-6 flex flex-col items-center text-center">
+                        <div class="project-icon-container rounded-full p-5 bg-slate-700 text-sky-400 text-3xl transition-all duration-300 mb-4">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Stratégie de Croissance</h3>
+                        <p class="text-sm text-slate-400 flex-grow">Bâtir l'avenir : industrialiser la prospection de grandes centrales au sol (Projet 8.9 MWc).</p>
+                        <div class="mt-4 text-xs font-medium bg-slate-700 py-1 px-3 rounded-full">"Règle des 5 ha"</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calculator" class="py-20 md:py-32 bg-slate-900">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 section-title">Calculateur de Viabilité de Projet PV</h2>
+                <p class="text-slate-400 mb-12 max-w-2xl">Manipulez les curseurs pour visualiser l'impact de la taille d'un projet sur sa viabilité. La structure de coût suit une loi affine <span class="font-mono text-sky-400">y = ax + b</span>, où les coûts fixes <span class="font-mono text-sky-400">'b'</span> sont cruciaux.</p>
+                
+                <div class="glass-effect rounded-xl p-8 grid md:grid-cols-5 gap-8 items-center">
+                    <div class="md:col-span-2">
+                        <!-- Sliders -->
+                        <div class="mb-6">
+                            <label for="surface-slider" class="block mb-2 text-sm font-medium">Surface du terrain (ha)</label>
+                            <input id="surface-slider" type="range" min="1" max="20" value="5" class="w-full h-2 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-right font-mono text-sky-400" id="surface-value">5 ha</div>
+                        </div>
+                        <div class="mb-6">
+                            <label for="cost-slider" class="block mb-2 text-sm font-medium">Coût variable (€/Wc)</label>
+                            <input id="cost-slider" type="range" min="0.8" max="1.5" value="1.2" step="0.01" class="w-full h-2 rounded-lg appearance-none cursor-pointer">
+                            <div class="text-right font-mono text-sky-400" id="cost-value">1.20 €/Wc</div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <!-- Results -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-800 p-4 rounded-lg text-center">
+                                <p class="text-sm text-slate-400">Puissance Installée</p>
+                                <p id="power-result" class="text-2xl font-bold text-sky-400">3.75 MWc</p>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg text-center">
+                                <p class="text-sm text-slate-400">CAPEX Total</p>
+                                <p id="capex-result" class="text-2xl font-bold">6.00 M€</p>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg text-center">
+                                <p class="text-sm text-slate-400">Coût par MW</p>
+                                <p id="cost-per-mw-result" class="text-2xl font-bold">1.60 M€/MW</p>
+                            </div>
+                            <div class="bg-slate-800 p-4 rounded-lg text-center">
+                                <p class="text-sm text-slate-400">Rentabilité (TRI)</p>
+                                <p id="tri-result" class="text-2xl font-bold text-green-400">10.5 %</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Learnings Section -->
+        <section id="learnings" class="py-20 md:py-32">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 section-title">De l'Étudiant à l'Ingénieur</h2>
+                <p class="text-slate-400 mb-12 max-w-2xl">Ce stage a été une immersion dans les défis humains et organisationnels du métier, au-delà de la pure technique.</p>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="glass-effect p-6 rounded-xl">
+                        <div class="text-sky-400 text-3xl mb-4"><i class="fas fa-people-arrows"></i></div>
+                        <h3 class="text-lg font-bold mb-2">Adaptation au Contexte</h3>
+                        <p class="text-sm text-slate-400">J'ai appris à m'ajuster à un rythme et à des demandes parfois floues, en transformant l'attente en opportunité d'être force de proposition.</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <div class="text-sky-400 text-3xl mb-4"><i class="fas fa-lightbulb"></i></div>
+                        <h3 class="text-lg font-bold mb-2">Gestion de l'Incertitude</h3>
+                        <p class="text-sm text-slate-400">Face à l'inertie de certains partenaires, j'ai développé ma proactivité en structurant mes propres outils pour toujours faire avancer les projets.</p>
+                    </div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <div class="text-sky-400 text-3xl mb-4"><i class="fas fa-tasks"></i></div>
+                        <h3 class="text-lg font-bold mb-2">Priorisation & Stratégie</h3>
+                        <p class="text-sm text-slate-400">L'augmentation des responsabilités m'a confronté à la nécessité de prioriser les tâches pour rester aligné avec les objectifs de l'entreprise.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz" class="py-20 md:py-32 bg-slate-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Le Jury Challenge !</h2>
+                <p class="text-slate-400 mb-12 max-w-2xl mx-auto">Testez vos réflexes d'ingénieur projet avec ce QCM inspiré des défis de mon stage.</p>
+                
+                <div id="quiz-container" class="max-w-2xl mx-auto text-left">
+                    <!-- Quiz content will be injected here by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900/50 py-8 text-center text-sm text-slate-400">
+        <p>&copy; 2025 - Luidgi Atouary. Site réalisé dans le cadre de mon projet de fin d'études.</p>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Calculator Logic
+        const surfaceSlider = document.getElementById('surface-slider');
+        const costSlider = document.getElementById('cost-slider');
+        const surfaceValue = document.getElementById('surface-value');
+        const costValue = document.getElementById('cost-value');
+        const powerResult = document.getElementById('power-result');
+        const capexResult = document.getElementById('capex-result');
+        const costPerMwResult = document.getElementById('cost-per-mw-result');
+        const triResult = document.getElementById('tri-result');
+
+        function updateCalculator() {
+            const surface = parseFloat(surfaceSlider.value);
+            const costPerWc = parseFloat(costSlider.value);
+            const fixedCosts = 1500000; // Coûts fixes de 1.5 M€
+
+            surfaceValue.textContent = `${surface.toFixed(1)} ha`;
+            costValue.textContent = `${costPerWc.toFixed(2)} €/Wc`;
+
+            const powerMWc = surface * 0.75;
+            const variableCapex = powerMWc * 1000000 * costPerWc;
+            const totalCapex = variableCapex + fixedCosts;
+            const capexM = totalCapex / 1000000;
+            const costPerMw = capexM / powerMWc;
+
+            let tri = -0.05 * Math.pow(powerMWc, 2) + 1.5 * powerMWc + 4;
+            tri = tri * (1.2 / costPerWc) * (1.6 / costPerMw);
+            
+            powerResult.textContent = `${powerMWc.toFixed(2)} MWc`;
+            capexResult.textContent = `${capexM.toFixed(2)} M€`;
+            costPerMwResult.textContent = `${costPerMw.toFixed(2)} M€/MW`;
+            triResult.textContent = `${tri.toFixed(1)} %`;
+
+            if (tri < 8) {
+                triResult.classList.remove('text-green-400', 'text-amber-400');
+                triResult.classList.add('text-red-400');
+            } else if (tri < 10) {
+                triResult.classList.remove('text-green-400', 'text-red-400');
+                triResult.classList.add('text-amber-400');
+            } else {
+                triResult.classList.remove('text-red-400', 'text-amber-400');
+                triResult.classList.add('text-green-400');
+            }
+        }
+
+        surfaceSlider.addEventListener('input', updateCalculator);
+        costSlider.addEventListener('input', updateCalculator);
+        updateCalculator();
+
+        // Quiz Logic
+        const quizContainer = document.getElementById('quiz-container');
+        const quizData = [
+            {
+                question: "Vous auditez un site pour une centrale de 170 kWc et découvrez un raccordement de 9 kVA monophasé. Quelle est votre première action d'ingénieur ?",
+                options: [
+                    "Abandonner le projet, c'est techniquement impossible.",
+                    "Dimensionner une plus petite centrale de 9 kWc.",
+                    "Identifier ce point comme un risque critique et lancer une étude de raccordement.",
+                    "Commander les panneaux solaires pour prendre de l'avance."
+                ],
+                answer: 2,
+                feedback: "Excellent réflexe ! Un bon ingénieur ne voit pas un obstacle, mais un risque à maîtriser. L'étude de raccordement est la clé pour dé-risquer le projet."
+            },
+            {
+                question: "Un projet pour un client majeur est bloqué faute de cahier des charges. Que faites-vous ?",
+                options: [
+                    "Attendre les instructions du client.",
+                    "Rédiger vous-même un CCTP basé sur vos pré-calculs pour être proactif.",
+                    "Contacter directement le N+2 du client pour accélérer les choses.",
+                    "Commencer les travaux de terrassement pour montrer votre bonne volonté."
+                ],
+                answer: 1,
+                feedback: "Parfait ! C'est la posture de l'ingénieur force de proposition. Prendre l'initiative de rédiger le CCTP a permis de débloquer la situation et de démontrer notre expertise."
+            },
+            {
+                question: "Pour un projet hydroélectrique, vous calculez un ratio L/H (Longueur conduite / Hauteur chute) de 40. Comment qualifiez-vous ce résultat ?",
+                options: [
+                    "Excellent, la conduite est longue donc on capte plus d'eau.",
+                    "Neutre, ce ratio n'est pas un indicateur important.",
+                    "Très défavorable, le coût de la conduite sera probablement trop élevé pour la puissance générée.",
+                    "Favorable, cela signifie que la pente est douce et facile à construire."
+                ],
+                answer: 2,
+                feedback: "Analyse parfaite. Un ratio L/H élevé est un signal d'alarme majeur sur la viabilité économique d'un projet hydro. Le CAPEX de la conduite risque de tuer la rentabilité."
+            },
+            {
+                question: "Un terrain de 4ha est disponible. Le coût variable est de 1.0 €/Wc. Le TRI simulé est de 7.5%. Quelle est la décision la plus sage ?",
+                options: [
+                    "Lancer le projet, un TRI de 7.5% est acceptable.",
+                    "Abandonner le projet, il est trop petit.",
+                    "Chercher des terrains adjacents pour dépasser le seuil de 5ha et améliorer la rentabilité.",
+                    "Négocier le coût variable à 0.8 €/Wc pour augmenter le TRI."
+                ],
+                answer: 2,
+                feedback: "Très bonne analyse stratégique. Le projet est sous le seuil de rentabilité de 5ha. Plutôt que de l'abandonner, la meilleure approche est de chercher à l'agrandir pour diluer les coûts fixes."
+            },
+            {
+                question: "Face à l'inertie de plusieurs partenaires, quelle est la compétence clé à mobiliser ?",
+                options: [
+                    "La patience.",
+                    "L'expertise technique pour prouver qu'on a raison.",
+                    "La proactivité et l'autonomie pour créer ses propres outils et faire avancer le projet.",
+                    "L'escalade hiérarchique."
+                ],
+                answer: 2,
+                feedback: "Exactement. C'est le cœur de mon apprentissage. L'ingénieur moderne doit être autonome et proactif pour surmonter les blocages et créer de la valeur."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function renderQuiz() {
+            if (currentQuestionIndex >= quizData.length) {
+                showFinalScore();
+                return;
+            }
+
+            const questionData = quizData[currentQuestionIndex];
+            quizContainer.innerHTML = `
+                <div class="glass-effect p-8 rounded-xl">
+                    <p class="text-sm font-medium text-sky-400 mb-2">Question ${currentQuestionIndex + 1}/${quizData.length}</p>
+                    <h3 class="text-xl font-semibold mb-6">${questionData.question}</h3>
+                    <div id="options-container" class="grid grid-cols-1 gap-4">
+                        ${questionData.options.map((option, index) => `
+                            <button class="quiz-option p-4 rounded-lg text-left w-full" data-index="${index}">
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="feedback-container" class="mt-6 text-sm hidden"></div>
+                    <button id="next-btn" class="mt-6 bg-slate-600 hover:bg-slate-700 text-white font-bold py-2 px-6 rounded-full hidden">Question Suivante</button>
+                </div>
+            `;
+            
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.addEventListener('click', (e) => {
+                const selectedOption = e.target.closest('.quiz-option');
+                if (selectedOption) {
+                    handleAnswer(parseInt(selectedOption.dataset.index));
+                }
+            });
+        }
+
+        function handleAnswer(selectedIndex) {
+            const questionData = quizData[currentQuestionIndex];
+            const options = document.querySelectorAll('.quiz-option');
+            const feedbackContainer = document.getElementById('feedback-container');
+            const nextBtn = document.getElementById('next-btn');
+
+            options.forEach(opt => opt.disabled = true);
+            
+            const selectedBtn = options[selectedIndex];
+            selectedBtn.classList.add('selected');
+
+            if (selectedIndex === questionData.answer) {
+                score++;
+                selectedBtn.classList.add('correct');
+                feedbackContainer.innerHTML = `<p class="text-green-400 font-semibold"><i class="fas fa-check-circle mr-2"></i>Correct ! ${questionData.feedback}</p>`;
+            } else {
+                selectedBtn.classList.add('incorrect');
+                options[questionData.answer].classList.add('correct');
+                feedbackContainer.innerHTML = `<p class="text-red-400 font-semibold"><i class="fas fa-times-circle mr-2"></i>Incorrect. ${questionData.feedback}</p>`;
+            }
+
+            feedbackContainer.classList.remove('hidden');
+            nextBtn.classList.remove('hidden');
+            nextBtn.addEventListener('click', () => {
+                currentQuestionIndex++;
+                renderQuiz();
+            });
+        }
+
+        function showFinalScore() {
+            let message = "";
+            if (score === quizData.length) {
+                message = "Score parfait ! Vous avez l'étoffe d'un excellent chef de projet ENR. Félicitations !";
+            } else if (score >= quizData.length / 2) {
+                message = "Très bon score ! Vos réflexes d'ingénieur sont bien aiguisés.";
+            } else {
+                message = "Un score honorable. Le métier d'ingénieur projet est plein de subtilités !";
+            }
+
+            quizContainer.innerHTML = `
+                <div class="glass-effect p-8 rounded-xl text-center">
+                    <h3 class="text-2xl font-bold mb-4">Challenge Terminé !</h3>
+                    <p class="text-lg mb-2">Votre score : <span class="font-bold text-sky-400">${score} / ${quizData.length}</span></p>
+                    <p class="text-slate-300 mb-6">${message}</p>
+                    <button id="restart-btn" class="bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-6 rounded-full">Recommencer</button>
+                </div>
+            `;
+
+            document.getElementById('restart-btn').addEventListener('click', () => {
+                currentQuestionIndex = 0;
+                score = 0;
+                renderQuiz();
+            });
+        }
+
+        renderQuiz();
+    </script>
+</body>
+</html>
